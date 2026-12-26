@@ -61,3 +61,20 @@
 .py-bar span{container-type:inline-size;height:34px}
 @container (width < 36px){.py-bar b{display:none}}
 @container (width < 60px){.py-bar .py-decimal b{display:none}}
+
+/* Combinatorial Explosion */
+.explosion{--ce-node:#8051ab;container-type:inline-size}
+@media(prefers-color-scheme:dark){.explosion{--ce-node:#c2a3e0}}
+.explosion h2{font-size:1rem;margin:0;color:var(--ink)}
+.explosion p{font-size:.85rem;color:var(--muted);margin:5px 0 0}
+.ce-total,.ce-time{padding:16px 20px;text-align:center}
+.ce-total,.explosion .equation-row{border-bottom:1px solid var(--border)}
+.ce-total output,.ce-time output{display:block;color:var(--accent);font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+.ce-total output{font-size:min(2.35rem,8.6cqi);letter-spacing:-.025em}
+.explosion .plot:not(.network){aspect-ratio:auto;max-width:680px;margin:6px auto 0;touch-action:pan-y}
+.explosion .plot text{text-anchor:end}
+.explosion .plot .ce-count{font-weight:650;fill:var(--ink)}
+.explosion .plot .ce-final text,#ce-result{fill:var(--accent);color:var(--accent)}
+.explosion .plot .ce-gap{text-anchor:middle;font-size:19px}
+#ce-caption{margin:6px 18px 16px;text-align:center}
+@media(max-width:540px){.explosion .controls{grid-template-columns:1fr}}

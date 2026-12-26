@@ -5,6 +5,7 @@ base=os.environ.get('MATH_REFERENCE_URL','http://localhost:8000/')
 baseline=os.environ.get('MATH_REFERENCE_BASELINE_URL')
 CASES=[('interest','principal'),('interest','rate'),('derivatives','point'),('trigonometric','amplitude'),('trigonometric','frequency'),('trigonometric','phase'),('unit-circle','angle'),('portfolio','portfolio-start'),('portfolio','portfolio-return'),('portfolio','portfolio-withdrawal'),('portfolio','portfolio-years'),('transformations','transform-h'),('transformations','transform-k'),('transformations','transform-a'),('transformations','transform-b'),('amortization','loan-amount'),('amortization','loan-rate'),('amortization','loan-term'),('amortization','loan-year'),('dot-product','dot-angle'),('determinant','det-angle'),('polar','polar-radius'),('polar','polar-angle'),('inflation','inflation-rate'),('inflation','inflation-year')]
 CASES.extend([('pythagorean','py-a'),('pythagorean','py-b')])
+CASES.extend([('combinatorial-explosion','ce-b'),('combinatorial-explosion','ce-d')])
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':390,'height':650},has_touch=True,is_mobile=True)
@@ -44,7 +45,8 @@ with sync_playwright() as p:
   end()
   assert control.input_value()!=value
   assert page.locator(graph_selector).get_attribute('aria-label')!=graph_before
-  assert len(page.evaluate('changes'))>=5,(concept,name,'not continuously updating')
+  required_changes = 2 if name=='ce-b' else 5  # Only four discrete choices on this slider.
+  assert len(page.evaluate('changes'))>=required_changes,(concept,name,'not continuously updating')
   assert page.evaluate('scrollY')==before_scroll
   attrs=control.evaluate('el=>({value:+el.value,min:+el.min,max:+el.max,step:+el.step})')
   assert attrs['min']<=attrs['value']<=attrs['max']
