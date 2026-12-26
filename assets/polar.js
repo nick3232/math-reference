@@ -6,7 +6,7 @@ export const polarConcept={
   equation:['x = r cos θ','y = r sin θ'],
   what:'Polar coordinates (r, θ) locate a point using its distance r from the origin and an angle θ measured counterclockwise from the positive x-axis. Cartesian coordinates instead give horizontal and vertical displacement. Both describe the same point: the radius has components x = r cos θ and y = r sin θ. In reverse, r = √(x² + y²) and θ = atan2(y, x); atan2 chooses the correct quadrant (convert radians to degrees here). At the origin the direction is undefined: every angle describes the same point. Angles differing by 360° describe the same direction. This model uses nonnegative radii and angles from 0° to 360°.',
   useful:'Polar coordinates are useful for navigation and directional measurements, robotics and motion, computer graphics, circular and rotational systems, and mathematical functions and curves expressed in polar form. The unit circle is the special case r = 1: Unit Circle focuses on trigonometric relationships, while this page focuses on locating points and converting coordinate representations.',
-  related:'Unit Circle · Trigonometric Functions · Vector Addition'
+  related:'Unit Circle · Trigonometric Functions · Vector Addition · Pythagorean Theorem'
 };
 export function polarCoordinates(radius,degrees) {
   const {x,y,radians}=circleCoordinates(degrees);
