@@ -19,7 +19,7 @@ with sync_playwright() as p:
     card.click()
     expect(page.locator('h1')).to_have_text('Slope & Intercept')
     assert not page.locator('details').evaluate('el=>el.open')
-    assert page.locator('.info a').count() == 5
+    assert page.locator('.info a').count() == 6
     assert page.locator('.workspace button').count() == 4
     assert page.locator('input').evaluate_all('els=>els.map(e=>[e.type,+e.min,+e.max,+e.step,+e.value])') == [
         ['range',-3,3,.5,1.5], ['range',-5,5,.5,2], ['range',-4,4,.5,2]]

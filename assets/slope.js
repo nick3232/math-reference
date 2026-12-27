@@ -13,7 +13,7 @@ export const slopeConcept = {
     <h2>Constant rate of change</h2><p>Between any two distinct inputs, Δy = mΔx. The slope is the same everywhere on a line. A nonlinear function’s rate can vary with x.</p>
     <h2>Comparing concepts</h2><p>This page explains the terms of a linear equation. Function Transformations explores changes in shape and position. Linear Regression fits a line to observed data.`,
   useful:'A taxi fare combines a fixed fee with a per-mile cost. The same model describes position at constant velocity, hourly earnings and conversions with an offset, such as Celsius to Fahrenheit. Linear approximations also help model more complicated relationships over small intervals.',
-  related:'Function Transformations · Linear Regression · Derivatives · Vector Addition · Pythagorean Theorem'
+  related:'Solving Linear Equations · Function Transformations · Linear Regression · Derivatives · Vector Addition · Pythagorean Theorem'
 };
 
 const $ = selector=>document.querySelector(selector);
