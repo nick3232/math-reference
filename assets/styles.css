@@ -130,3 +130,33 @@
 .solve-builder .control:first-child{--accent:var(--unknown);color:var(--accent)}
 .solve-builder .control:nth-child(2){--accent:var(--unit);color:var(--accent)}
 @media(max-width:800px){.solve-builder .controls{grid-template-columns:1fr}}
+
+/* Expanding & Factoring */
+.ef{--purple:#7852a2;--amber:#985e08}
+@media(prefers-color-scheme:dark){.ef{--purple:#c2a3e0;--amber:#edbd65}}
+.ef .equation-row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;text-align:center;font-size:.78rem;color:var(--muted);padding:7px 6px;border:0}
+.ef .equation{display:block;color:var(--ink);font-size:clamp(1rem,4.9vw,1.4rem);white-space:nowrap}
+.ef strong{font-size:1.2rem;color:var(--accent)}
+.ef-modes{display:flex;justify-content:center;gap:6px}
+.ef-modes button{font-size:.85rem;padding:6px 10px}
+.ef-modes [aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.ef .plot:not(.network){aspect-ratio:340/284;max-width:430px;margin:4px auto 0;touch-action:pan-y}
+.ef .plot text{font-size:16px;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ef-quadratic{--area:var(--accent)}
+.ef-linear{--area:var(--purple)}
+.ef-constant{--area:var(--amber)}
+.ef-cell{color:var(--area)}
+.ef .ef-cell text{font:600 20px Georgia,serif;fill:currentColor}
+.ef .ef-cell .ef-value{font:13px system-ui,sans-serif;fill:var(--ink)}
+#ef-total{display:block;text-align:center;padding:0 0 12px;font-weight:600;color:var(--accent)}
+.ef .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px}
+.ef .control small:empty{display:none}
+.ef-combine{text-align:center;color:var(--muted);font-size:.84rem;border-top:1px solid var(--border);padding:14px 16px}
+.ef-combine h2{text-align:left;font-size:1rem;color:var(--ink);margin:0 0 10px}
+.ef-bar{display:flex;justify-content:center;line-height:34px;height:34px;margin:4px 0;border-radius:6px;overflow:hidden;color:var(--surface);font-weight:700;font-size:1rem}
+.ef-bar span,#ef-whole{background:var(--area)}
+.ef-bar span{container-type:inline-size;min-width:0}
+.ef-linear+.ef-linear{box-shadow:inset 1px 0 var(--surface)}
+@container (width < 28px){.ef-bar b{display:none}}
+#ef-square{margin:12px 0 0;color:var(--accent)}
+@media(max-width:750px){.ef .controls{grid-template-columns:1fr;gap:4px}}

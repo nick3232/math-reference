@@ -8,6 +8,7 @@ CASES.extend([('pythagorean','py-a'),('pythagorean','py-b')])
 CASES.extend([('combinatorial-explosion','ce-b'),('combinatorial-explosion','ce-d')])
 CASES.extend([('slope-intercept','si-m'),('slope-intercept','si-b'),('slope-intercept','si-x')])
 CASES.extend([('solving-linear-equations','solve-'+key) for key in 'abx'])
+CASES.extend([('expanding-factoring','ef-'+key) for key in 'abx'])
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':390,'height':650},has_touch=True,is_mobile=True)
@@ -41,13 +42,13 @@ with sync_playwright() as p:
   graph_before=page.locator(graph_selector).get_attribute('aria-label')
   start(point);assert control.input_value()==value
   move({'x':point['x']+2,'y':point['y']+1});assert control.input_value()==value
-  target=position(control,.95 if name.startswith('solve-') else .8)
+  target=position(control,.95 if name.startswith(('solve-', 'ef-')) else .8)
   for i in range(1,13):
    move({'x':point['x']+(target['x']-point['x'])*i/12,'y':point['y']});page.wait_for_timeout(16)
   end()
   assert control.input_value()!=value
   assert page.locator(graph_selector).get_attribute('aria-label')!=graph_before
-  required_changes = 2 if name=='ce-b' or name.startswith('solve-') else 5  # Short ranges have only 4–5 values.
+  required_changes = 2 if name=='ce-b' or name.startswith(('solve-', 'ef-')) else 5  # Short ranges have only 4–6 values.
   assert len(page.evaluate('changes'))>=required_changes,(concept,name,'not continuously updating')
   assert page.evaluate('scrollY')==before_scroll
   attrs=control.evaluate('el=>({value:+el.value,min:+el.min,max:+el.max,step:+el.step})')

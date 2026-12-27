@@ -19,7 +19,7 @@ with sync_playwright() as p:
     card.click()
     expect(page.locator('h1')).to_have_text('Solving Linear Equations')
     assert not page.locator('details').evaluate('el=>el.open')
-    assert page.locator('.info a').count() == 4
+    assert page.locator('.info a').count() == 5
     assert page.locator('.workspace').count() == 2
     assert page.locator('button').count() == 3
     assert page.locator('input').evaluate_all('els=>els.map(e=>[e.type,+e.min,+e.max,+e.step,+e.value])') == [

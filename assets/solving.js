@@ -12,7 +12,7 @@ export const solvingConcept = {
     <h2>Worked example</h2><p>Start with 2x + 3 = 9. Remove three units from each side to get 2x = 6. Split each side into two equal groups. One purple block equals three units, so x = 3. Substitute to check that 2(3) + 3 = 9.</p>
     <h2>Beyond the scale</h2><p>Positive integers let us use whole blocks. Linear equations can also have negative coefficients or constants, fractions, variables on both sides, and negative or fractional solutions. The same principles of preserving equality and isolating the unknown still apply.`,
   useful:'If two tickets and a $3 booking fee cost $9, subtract the fee and divide by two to find the price of one ticket.',
-  related:'Slope & Intercept · Function Transformations · Linear Regression · Pythagorean Theorem'
+  related:'Expanding & Factoring · Slope & Intercept · Function Transformations · Linear Regression · Pythagorean Theorem'
 };
 
 const $ = selector=>document.querySelector(selector);

@@ -1,6 +1,6 @@
 # Math Reference
 
-A mobile-first interactive mathematical reference library built with HTML, CSS, and vanilla JavaScript. Includes twenty-nine concepts: Sigmoid Function, Normal Distribution, Graph Theory, Compound Interest, Derivatives, Probability & Coin Flips, Trigonometric Functions, Exponential Growth & Decay, Logarithmic Functions, Binomial Distribution, Unit Circle, Integration & Riemann Sums, Vector Addition, Linear Regression, Bayes' Theorem, Logistic Growth, Portfolio Drawdown, Expected Value, Function Transformations, Loan Amortization, Dot Product, Determinant & Area, Polar Coordinates, Inflation & Purchasing Power, Shortest Path, Pythagorean Theorem, Combinatorial Explosion, Slope & Intercept, and Solving Linear Equations. No dependencies or build step.
+A mobile-first interactive mathematical reference library built with HTML, CSS, and vanilla JavaScript. Includes thirty concepts: Sigmoid Function, Normal Distribution, Graph Theory, Compound Interest, Derivatives, Probability & Coin Flips, Trigonometric Functions, Exponential Growth & Decay, Logarithmic Functions, Binomial Distribution, Unit Circle, Integration & Riemann Sums, Vector Addition, Linear Regression, Bayes' Theorem, Logistic Growth, Portfolio Drawdown, Expected Value, Function Transformations, Loan Amortization, Dot Product, Determinant & Area, Polar Coordinates, Inflation & Purchasing Power, Shortest Path, Pythagorean Theorem, Combinatorial Explosion, Slope & Intercept, Solving Linear Equations, and Expanding & Factoring. No dependencies or build step.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Push the site to GitHub. In **Settings → Pages**, select **Deploy from a branc
 ## Structure
 
 - `index.html`: library entry point.
-- `concept.html`: reusable concept-page entry point; `?concept=sigmoid`, `normal`, `graph`, `interest`, `derivatives`, `coins`, `trigonometric`, `exponential`, `logarithmic`, `binomial`, `unit-circle`, `integration`, `vectors`, `regression`, `bayes`, `logistic`, `portfolio`, `expected-value`, `transformations`, `amortization`, `dot-product`, `determinant`, `polar`, `inflation`, `shortest-path`, `pythagorean`, `combinatorial-explosion`, `slope-intercept`, or `solving-linear-equations` selects the concept.
+- `concept.html`: reusable concept-page entry point; `?concept=sigmoid`, `normal`, `graph`, `interest`, `derivatives`, `coins`, `trigonometric`, `exponential`, `logarithmic`, `binomial`, `unit-circle`, `integration`, `vectors`, `regression`, `bayes`, `logistic`, `portfolio`, `expected-value`, `transformations`, `amortization`, `dot-product`, `determinant`, `polar`, `inflation`, `shortest-path`, `pythagorean`, `combinatorial-explosion`, `slope-intercept`, `solving-linear-equations`, or `expanding-factoring` selects the concept.
 - `assets/styles.css`: responsive layouts, visualization styling, and automatic system light/dark themes.
 - `assets/app.js`: concept metadata, shared layout, search/category filtering, controls, SVG graphs, and network editor.
 - `assets/extra-concepts.js`: metadata and visualizations for compound interest, derivatives, and coin flips.
@@ -36,6 +36,7 @@ Push the site to GitHub. In **Settings → Pages**, select **Deploy from a branc
 - `assets/explosion.js` and `assets/explosion-model.js`: exact sequence counts, adaptive branching tree and exhaustive search estimates.
 - `assets/slope.js` and `assets/slope-model.js`: slope-intercept form, rise and run, and signed contributions.
 - `assets/solving.js` and `assets/solving-model.js`: guided inverse operations and a two-sided balance scale.
+- `assets/factoring.js` and `assets/factoring-model.js`: binomial products, rectangle partitions and proportional area bars.
 - `assets/inflation.js`: fixed-scale purchasing-power chart, selected-year marker, readouts and live calculation; `assets/inflation-model.js` contains reciprocal purchasing-power and future-cost calculations.
 - `assets/polar.js`: polar-to-Cartesian model and fixed square polar grid, shared sliders, angle shortcuts, and live coordinate conversion.
 - `assets/determinant.js`: unit-column parallelogram, orientation/area readouts, shortcuts and live calculation; `assets/determinant-model.js` computes signed determinants and geometric areas.
@@ -43,7 +44,7 @@ Push the site to GitHub. In **Settings → Pages**, select **Deploy from a branc
 - `assets/math.js`: mathematical functions and graph export helpers.
 - `tests/math.test.mjs`: dependency-free numerical and graph data checks (Node.js 22+).
 - `tests/slider_touch_smoke.py`: vertical scroll protection, continuous horizontal adjustments, taps, keyboard/mouse interaction, and optional exact baseline checks for graph markup and range constraints.
-- `tests/browser_smoke.py`: regression browser checks for the original six concepts and all twenty-nine mobile page layouts.
+- `tests/browser_smoke.py`: regression browser checks for the original six concepts and all thirty mobile page layouts.
 - `tests/applied_concepts_smoke.py`: Batch 4 calculations, edge states, regression mouse/touch dragging and keyboard editing, and four viewport widths in both themes.
 - `tests/new_concepts_smoke.py`: the Batch 3 visualizations, all-concept search/navigation, touch controls, and circle geometry; uses the same optional Playwright tooling.
 
@@ -129,6 +130,7 @@ python3 tests/pythagorean_smoke.py
 python3 tests/explosion_smoke.py
 python3 tests/slope_smoke.py
 python3 tests/solving_smoke.py
+python3 tests/factoring_smoke.py
 ```
 
 The numerical checks require no package installation. To repeat the automated browser checks, install Python Playwright in your development tooling, start the local server, and run `python3 tests/browser_smoke.py`. It uses an installed Chromium browser (or Playwright’s bundled Chromium); set `CHROMIUM_PATH` to override the browser or `MATH_REFERENCE_URL` to override the server URL. Playwright is test tooling only and is not a site dependency.
