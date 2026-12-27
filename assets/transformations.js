@@ -8,7 +8,7 @@ export const transformationsConcept = {
   equation:['f(x) = x²', 'g(x) = x²'],
   what:'In g(x) = a f(b(x−h)) + k, h shifts right when positive and left when negative; k shifts up when positive and down when negative. The magnitude of a stretches vertically above 1 and compresses below 1; a negative a reflects across the x-axis. Horizontal scaling is inverse: |b| > 1 compresses width, while 0 < |b| < 1 stretches it. A negative b reverses input direction about x = h. Either scale at zero makes g(x) = k for these three functions.',
   useful:'Transformations are widely used in mathematical modeling and graph analysis. Symmetry matters: quadratic and absolute-value functions are even, so reversing the sign of b leaves their graphs unchanged. The cubic is odd, so changing the sign of b reverses its orientation. An unchanged even-function graph reflects its symmetry, not a control problem. The fixed viewing window clips curves that extend beyond its boundaries.',
-  related:'Derivatives · Trigonometric Functions · Logarithmic Functions'
+  related:'Derivatives · Trigonometric Functions · Logarithmic Functions · Slope & Intercept'
 };
 const $=selector=>document.querySelector(selector);
 const defaults={a:1,b:1,h:0,k:0};

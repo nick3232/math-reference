@@ -6,6 +6,7 @@ baseline=os.environ.get('MATH_REFERENCE_BASELINE_URL')
 CASES=[('interest','principal'),('interest','rate'),('derivatives','point'),('trigonometric','amplitude'),('trigonometric','frequency'),('trigonometric','phase'),('unit-circle','angle'),('portfolio','portfolio-start'),('portfolio','portfolio-return'),('portfolio','portfolio-withdrawal'),('portfolio','portfolio-years'),('transformations','transform-h'),('transformations','transform-k'),('transformations','transform-a'),('transformations','transform-b'),('amortization','loan-amount'),('amortization','loan-rate'),('amortization','loan-term'),('amortization','loan-year'),('dot-product','dot-angle'),('determinant','det-angle'),('polar','polar-radius'),('polar','polar-angle'),('inflation','inflation-rate'),('inflation','inflation-year')]
 CASES.extend([('pythagorean','py-a'),('pythagorean','py-b')])
 CASES.extend([('combinatorial-explosion','ce-b'),('combinatorial-explosion','ce-d')])
+CASES.extend([('slope-intercept','si-m'),('slope-intercept','si-b'),('slope-intercept','si-x')])
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':390,'height':650},has_touch=True,is_mobile=True)

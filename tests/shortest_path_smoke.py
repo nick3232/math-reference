@@ -18,7 +18,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(base);expect(page.locator('.card')).to_have_count(27)
+ page.goto(base);expect(page.locator('.card')).to_have_count(28)
  page.get_by_role('button',name='Graph Theory',exact=True).click();expect(page.locator('.card')).to_have_count(2)
  page.locator('#search').fill('Shortest Path');page.locator('.card').click();expect(page.locator('h1')).to_have_text('Shortest Path')
  assert page.locator('input,select').count()==0 and page.locator('button').count()==7
